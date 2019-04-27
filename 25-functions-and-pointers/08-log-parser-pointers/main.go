@@ -11,30 +11,44 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"sort"
+	"strings"
 )
 
 func main() {
-	in := bufio.NewScanner(os.Stdin)
-
 	p := newParser()
 
+	in := bufio.NewScanner(os.Stdin)
 	for in.Scan() {
-		add(p, in.Text())
+		parsed := parse(&p, in.Text())
+		update(&p, parsed)
 	}
 
-	for _, name := range p.domains {
-		// vis := p.sum[d.name]
-		d := p.sum[name]
+	summarize(p)
+	dumpErrs([]error{in.Err(), p.lerr})
+}
 
-		fmt.Printf("%-25s -> %d\n", d.name, d.visits)
+// summarize summarizes and prints the parsing result
+func summarize(p parser) {
+	sort.Strings(p.domains)
+
+	fmt.Printf("%-30s %10s\n", "DOMAIN", "VISITS")
+	fmt.Println(strings.Repeat("-", 45))
+
+	for _, domain := range p.domains {
+		parsed := p.sum[domain]
+		fmt.Printf("%-30s %10d\n", domain, parsed.visits)
 	}
-	fmt.Printf("\n%-25s -> %d\n", "TOTAL", p.total)
 
-	if p.lerr != nil {
-		fmt.Println("> Err:", p.lerr)
-	}
+	// Print the total visits for all domains
+	fmt.Printf("\n%-30s %10d\n", "TOTAL", p.total)
+}
 
-	if err := in.Err(); err != nil {
-		fmt.Println("> Err:", err)
+// dumpErrs simplifies handling multiple errors
+func dumpErrs(errs []error) {
+	for _, err := range errs {
+		if err != nil {
+			fmt.Println("> Err:", err)
+		}
 	}
 }
