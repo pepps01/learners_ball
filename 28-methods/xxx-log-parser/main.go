@@ -15,12 +15,12 @@ import (
 )
 
 func main() {
-	in := bufio.NewScanner(os.Stdin)
+	p := report.New()
 
-	r := report.New()
+	in := bufio.NewScanner(os.Stdin)
 	for in.Scan() {
-		r.Parse(in.Text())
+		p.Parse(in.Text())
 	}
 
-	summarize(r.Summarize(), r.Err(), in.Err())
+	summarize(p.Summarize(), p.Err(), in.Err())
 }

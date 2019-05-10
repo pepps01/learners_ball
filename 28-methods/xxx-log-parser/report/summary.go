@@ -26,8 +26,8 @@ func newSummary() *Summary {
 }
 
 // Update updates the report for the given parsing result
-func (s *Summary) update(parsed Result) {
-	domain := parsed.Domain
+func (s *Summary) update(r Result) {
+	domain := r.Domain
 	if _, ok := s.sum[domain]; !ok {
 		s.domains = append(s.domains, domain)
 	}
@@ -35,8 +35,8 @@ func (s *Summary) update(parsed Result) {
 	// let the result handle the addition
 	// this allows us to manage the result in once place
 	// and this way it becomes easily extendable
-	s.total = s.total.add(parsed)
-	s.sum[domain] = parsed.add(s.sum[domain])
+	s.total = s.total.add(r)
+	s.sum[domain] = r.add(s.sum[domain])
 }
 
 // Iterator returns `next()` to detect when the iteration ends,
