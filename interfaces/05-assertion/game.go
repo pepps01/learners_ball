@@ -10,9 +10,8 @@ package main
 import "fmt"
 
 type game struct {
-	title    string
-	price    money
-	playTime int
+	title string
+	price money
 }
 
 func (g *game) print() {

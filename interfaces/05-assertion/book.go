@@ -10,9 +10,8 @@ package main
 import "fmt"
 
 type book struct {
-	title    string
-	price    money
-	readTime int
+	title string
+	price money
 }
 
 func (b book) print() {
